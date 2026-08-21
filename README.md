@@ -6,7 +6,7 @@ as a live, interactive web app.
 
 **🔗 Live demo:** https://smart-recruitment-assistant-hcsdnzfma4swgtxnykguql.streamlit.app/
 
-![App screenshot](app_screenshot.png)
+![App screenshot](app_screenshot.jpg)
 
 ## The problem
 
