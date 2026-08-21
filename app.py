@@ -2,8 +2,41 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import joblib
+import requests
 
 st.set_page_config(page_title="Smart Recruitment Assistant", page_icon="🎯", layout="wide")
+
+def hit_visit_counter():
+    """Increments a persistent visit counter via the free CountAPI service, once per
+    browser session (not once per widget interaction/rerun). Falls back silently if the
+    API is unreachable, so the app never breaks because of this."""
+    try:
+        namespace = "smart-recruitment-assistant-hcsdnzfma4swgtxnykguql"
+        key = "app-visits"
+        resp = requests.get(f"https://api.countapi.xyz/hit/{namespace}/{key}", timeout=3)
+        if resp.ok:
+            return resp.json().get("value")
+    except Exception:
+        pass
+    return None
+
+def get_visit_count():
+    """Reads the current counter value without incrementing it — safe to call on every rerun."""
+    try:
+        namespace = "smart-recruitment-assistant-hcsdnzfma4swgtxnykguql"
+        key = "app-visits"
+        resp = requests.get(f"https://api.countapi.xyz/get/{namespace}/{key}", timeout=3)
+        if resp.ok:
+            return resp.json().get("value")
+    except Exception:
+        pass
+    return None
+
+if "counted_visit" not in st.session_state:
+    st.session_state.counted_visit = True
+    visit_count = hit_visit_counter()
+else:
+    visit_count = get_visit_count()
 
 @st.cache_resource
 def load_model():
@@ -21,11 +54,14 @@ except FileNotFoundError:
     st.stop()
 
 st.title("🎯 Smart Recruitment Assistant")
-st.caption(
+caption_text = (
     f"Model: {meta['model_name']}  ·  Test ROC-AUC: {meta['test_roc_auc']:.3f}  ·  "
     "Estimates the probability a candidate is actively looking for a new job, "
     "to help recruiters prioritize outreach."
 )
+if visit_count is not None:
+    pass  # counter still runs in the background, just not shown to visitors
+st.caption(caption_text)
 
 tab_single, tab_batch, tab_about = st.tabs(["🔍 Score a candidate", "📋 Batch ranking", "ℹ️ About"])
 
