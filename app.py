@@ -7,13 +7,12 @@ import requests
 st.set_page_config(page_title="Smart Recruitment Assistant", page_icon="🎯", layout="wide")
 
 def hit_visit_counter():
-    """Increments a persistent visit counter via the free CountAPI service, once per
-    browser session (not once per widget interaction/rerun). Falls back silently if the
+    """Increments a persistent visit counter via a free, no-signup counting service, once
+    per browser session (not once per widget interaction/rerun). Falls back silently if the
     API is unreachable, so the app never breaks because of this."""
     try:
-        namespace = "smart-recruitment-assistant-hcsdnzfma4swgtxnykguql"
-        key = "app-visits"
-        resp = requests.get(f"https://api.countapi.xyz/hit/{namespace}/{key}", timeout=3)
+        unique_key = "smart-recruitment-assistant-hcsdnzfma4swgtxnykguql-app-visits"
+        resp = requests.get(f"https://countapi.mileshilliard.com/api/v1/hit/{unique_key}", timeout=3)
         if resp.ok:
             return resp.json().get("value")
     except Exception:
@@ -23,9 +22,8 @@ def hit_visit_counter():
 def get_visit_count():
     """Reads the current counter value without incrementing it — safe to call on every rerun."""
     try:
-        namespace = "smart-recruitment-assistant-hcsdnzfma4swgtxnykguql"
-        key = "app-visits"
-        resp = requests.get(f"https://api.countapi.xyz/get/{namespace}/{key}", timeout=3)
+        unique_key = "smart-recruitment-assistant-hcsdnzfma4swgtxnykguql-app-visits"
+        resp = requests.get(f"https://countapi.mileshilliard.com/api/v1/get/{unique_key}", timeout=3)
         if resp.ok:
             return resp.json().get("value")
     except Exception:
@@ -209,4 +207,4 @@ with tab_about:
         notebook (`Smart_Recruitment_Assistant.ipynb`) for the full EDA, model comparison, and
         evaluation plots behind this app.
         """
-    ) 
+    )
