@@ -209,4 +209,4 @@ with tab_about:
         notebook (`Smart_Recruitment_Assistant.ipynb`) for the full EDA, model comparison, and
         evaluation plots behind this app.
         """
-    ) .
+    ) 
